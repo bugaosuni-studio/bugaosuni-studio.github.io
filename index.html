@@ -4,53 +4,163 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chuwu Zhang · 个人项目</title>
-<meta name="description" content="Chuwu Zhang 的个人项目目录：全球优惠情报、美股科技行情、电动车充电记录等自用工具。">
+<meta name="description" content="Chuwu Zhang 的个人项目目录：全球优惠情报、美股科技行情、电动车充电记录、AI 视频复刻与自托管实验。">
+<meta property="og:title" content="Chuwu Zhang · 个人项目">
+<meta property="og:description" content="自己日常在用的小工具，持续更新中。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chuwuzhang.loc.cc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23171b21'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23e8eaed' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-         background:#0f1115; color:#e8eaed; line-height:1.7; }
-  main { max-width:720px; margin:0 auto; padding:64px 24px 80px; }
-  h1 { font-size:34px; margin:0 0 8px; letter-spacing:.5px; }
-  .sub { color:#9aa3af; margin:0 0 40px; }
-  h2 { font-size:18px; margin:36px 0 12px; }
-  .card { background:#171b21; border:1px solid #262c35; border-radius:14px;
-          padding:18px 20px; margin:12px 0; }
-  .card h3 { margin:0 0 6px; font-size:16px; }
-  .card p { margin:0; color:#b6bdc7; font-size:14px; }
-  footer { margin-top:48px; color:#6b7280; font-size:13px; }
+  :root {
+    color-scheme: light dark;
+    --bg: #0f1115; --card: #171b21; --border: #262c35;
+    --text: #e8eaed; --sub: #9aa3af; --body: #b6bdc7; --muted: #6b7280;
+    --accent: #5ea8ff; --chip: #1e242e;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7f9; --card: #ffffff; --border: #e3e6ea;
+      --text: #14181d; --sub: #5b6470; --body: #3d454f; --muted: #8a93a0;
+      --accent: #1668d8; --chip: #eef1f5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  .hero { display: flex; align-items: center; gap: 20px; margin-bottom: 8px; }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 20px; flex: none;
+    background: linear-gradient(135deg, #2b6cb0, #6b46c1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 700; color: #fff;
+  }
+  h1 { font-size: 34px; margin: 0; letter-spacing: .5px; line-height: 1.25; }
+  .sub { color: var(--sub); margin: 4px 0 0; }
+  .intro { color: var(--body); margin: 28px 0 0; }
+  h2 { font-size: 18px; margin: 44px 0 6px; }
+  .section-note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--body); font-size: 14px; }
+  .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--chip); color: var(--sub); border-radius: 999px;
+    padding: 2px 10px; font-size: 12px; line-height: 1.6;
+  }
+  .tag.live { color: #3fb96f; }
+  ul.plain { margin: 10px 0 0; padding-left: 20px; color: var(--body); }
+  ul.plain li { margin: 6px 0; }
+  .timeline { margin-top: 14px; border-left: 2px solid var(--border); padding-left: 20px; }
+  .timeline div { margin: 14px 0; position: relative; }
+  .timeline div::before {
+    content: ""; position: absolute; left: -27px; top: 9px;
+    width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+  }
+  .timeline .when { color: var(--muted); font-size: 13px; }
+  .timeline p { margin: 2px 0 0; color: var(--body); font-size: 14px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 20px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Chuwu Zhang</h1>
-  <p class="sub">个人项目目录 —— 都是自己日常在用的小工具，持续更新中。</p>
+  <div class="hero">
+    <div class="avatar">C</div>
+    <div>
+      <h1>Chuwu Zhang</h1>
+      <p class="sub">个人项目目录 —— 自己日常在用的小工具，持续更新中。</p>
+    </div>
+  </div>
+
+  <p class="intro">这里收录的是我自己在跑的项目和实验：有的每天自动运行，有的纯粹是折腾着玩。工具本身多为自用，暂不对外开放注册；有新进展会在这里更新说明。</p>
 
   <h2>在跑的项目</h2>
-
-  <div class="card">
-    <h3>GLOBAL DEAL HUNTER｜全球羊毛情报中心</h3>
-    <p>每 2 小时自动巡一遍全球免费资源与优惠：AI 订阅、Crypto 空投、银行与卡、VPS 与云服务，按实际价值打分排序，过期活动自动归档。</p>
+  <p class="section-note">每天都在用、自动运行的那几个。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>GLOBAL DEAL HUNTER｜全球羊毛情报中心</h3>
+      <p>每 2 小时自动巡一遍全球免费资源与优惠：AI 订阅、Crypto 空投、银行与卡、VPS 与云服务，按实际价值打分排序，过期活动自动归档。</p>
+      <div class="tags"><span class="tag live">● 运行中</span><span class="tag">每 2 小时刷新</span><span class="tag">优惠情报</span></div>
+    </div>
+    <div class="card">
+      <h3>美股科技行情看板</h3>
+      <p>18 只关注股（英伟达、台积电、美光、Anthropic、SpaceX 等）每日收盘汇总：涨跌幅排序、近 30 天走势、52 周区间，附条形图报告。</p>
+      <div class="tags"><span class="tag live">● 运行中</span><span class="tag">每日 11:00 更新</span><span class="tag">行情</span></div>
+    </div>
+    <div class="card">
+      <h3>车辆充电与停车花费记录</h3>
+      <p>记录每次充电的电量、金额与里程，自动估算百公里电耗和用车成本，64 kWh 电池。</p>
+      <div class="tags"><span class="tag live">● 使用中</span><span class="tag">电动车</span><span class="tag">记账</span></div>
+    </div>
+    <div class="card">
+      <h3>AI 用量小组件</h3>
+      <p>iPhone 桌面小组件，实时显示 AI 助手的用量与重置时间，后台定时更新数据。</p>
+      <div class="tags"><span class="tag live">● 使用中</span><span class="tag">iOS 小组件</span><span class="tag">自动化</span></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>美股科技行情看板</h3>
-    <p>18 只关注股（英伟达、台积电、美光、Anthropic、SpaceX 等）每日收盘汇总：涨跌幅排序、近 30 天走势、52 周区间，每天北京时间 11:00 自动刷新。</p>
+  <h2>折腾与实验</h2>
+  <p class="section-note">不保证长期维护，图个好玩和学习。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>AI 视频复刻</h3>
+      <p>把原片逐帧拆解后用 AI 重新生成：换人换装先定首帧、分段拼接、抽帧对比返工，还装了人物一致性工具防脸部漂移。</p>
+      <div class="tags"><span class="tag">视频生成</span><span class="tag">人物一致性</span></div>
+    </div>
+    <div class="card">
+      <h3>自托管与免费云实验</h3>
+      <p>在各家免费云资源上跑的小实验：域名与 DNS、节点订阅、抢免费服务器、用量监控，折腾记录陆续整理。</p>
+      <div class="tags"><span class="tag">自托管</span><span class="tag">免费云</span><span class="tag">DNS</span></div>
+    </div>
+    <div class="card">
+      <h3>外部项目审计</h3>
+      <p>网上推的 AI 技能和开源项目，先静态审计再决定装不装：查遥测、外发、注入式指令，只取有增量的最小部分。</p>
+      <div class="tags"><span class="tag">安全审计</span><span class="tag">开源项目</span></div>
+    </div>
+    <div class="card">
+      <h3>这个站本身</h3>
+      <p>域名是每月活动免费领的终身二级域名，页面托管在 GitHub Pages，解析与证书全自动。麻雀虽小，五脏俱全。</p>
+      <div class="tags"><span class="tag live">● 已上线</span><span class="tag">GitHub Pages</span></div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>车辆充电与停车花费记录</h3>
-    <p>记录每次充电的电量、金额与里程，自动估算百公里电耗和用车成本，64 kWh 电池。</p>
-  </div>
-
-  <div class="card">
-    <h3>自托管与云服务实验</h3>
-    <p>在免费云资源上跑的小实验：域名与 DNS、节点订阅、用量小组件，折腾记录陆续整理到这里。</p>
+  <h2>最近动态</h2>
+  <div class="timeline">
+    <div>
+      <span class="when">2026 年 12 月</span>
+      <p>领到 chuwuzhang.loc.cc 并上线这个项目页，https 证书与强制跳转都配好了。</p>
+    </div>
+    <div>
+      <span class="when">2026 年 12 月</span>
+      <p>给视频复刻流程加上人物一致性工具，换人换装时脸不容易漂了。</p>
+    </div>
+    <div>
+      <span class="when">2026 年 11 月</span>
+      <p>全球羊毛情报中心和美股行情看板先后上线，开始每天自动跑。</p>
+    </div>
+    <div>
+      <span class="when">2026 年 11 月</span>
+      <p>提了新车，充电花费记录从第一天开始记。</p>
+    </div>
   </div>
 
   <h2>关于这个站</h2>
-  <p>这个页面是上面这些项目的公开目录页。工具本身多为自用，暂不对外开放注册；项目有新进展会在这里更新说明。</p>
+  <p class="intro" style="margin-top:10px">这个页面是上面这些项目的公开目录页。后续计划：给几个项目开子域名挂公开版页面，再把折腾记录写成短文放上来。页面是单个 HTML 文件，没有追踪脚本，打开即看。</p>
 
-  <footer>© 2026 Chuwu Zhang · 本站为个人项目展示页</footer>
+  <footer>
+    © <span id="year">2026</span> Chuwu Zhang · <a href="https://chuwuzhang.loc.cc/">chuwuzhang.loc.cc</a> · 个人项目展示页
+  </footer>
 </main>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
