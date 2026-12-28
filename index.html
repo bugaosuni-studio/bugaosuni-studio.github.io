@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>极光雪夜 · 圣诞树召唤</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +10,7 @@
 <style>
   html, body { margin: 0; height: 100%; background: #02050d; overflow: hidden; font-family: -apple-system, "PingFang SC", sans-serif; }
   canvas#aurora { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-  canvas#c { position: fixed; inset: 0; display: block; z-index: 1; }
+  canvas#c { position: fixed; inset: 0; display: block; z-index: 1; touch-action: none; }
   #topbar {
     position: fixed; top: 18px; left: 18px; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; max-width: calc(100vw - 320px);
   }
@@ -553,6 +553,162 @@
     max-height: 62vh;
     width: auto; height: auto;
   }
+
+  /* ======================= 手机端 / 小屏专属响应式优化（不影响电脑端 >768px 布局） ======================= */
+  @media (max-width: 768px) {
+    #topRight {
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      right: 10px;
+      gap: 6px;
+    }
+    #topbar {
+      top: calc(env(safe-area-inset-top, 0px) + 48px);
+      left: 10px;
+      right: 10px;
+      max-width: none;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    #topbar::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #hint { display: none; }
+
+    /* 右下角摄像头小窗缩小，避免遮挡圣诞树与底座礼物盒 */
+    #camBox {
+      width: 108px;
+      right: 10px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      border-radius: 10px;
+    }
+    #camSelect {
+      font-size: 9.5px;
+      padding: 2px 4px;
+    }
+    #status {
+      padding: 4px 5px;
+      font-size: 9.5px;
+      line-height: 1.3;
+    }
+
+    /* Merry Christmas 放到顶部极光夜空正中央，不遮挡树身与树顶星星 */
+    #merryText {
+      left: 50%;
+      top: calc(env(safe-area-inset-top, 0px) + 90px);
+      padding: 8px 14px;
+      transform: translate(-50%, 8px) scale(0.94);
+      text-align: center;
+      width: max-content;
+      max-width: 90vw;
+    }
+    #merryText.show {
+      transform: translate(-50%, 0) scale(1);
+    }
+    #merryText.show:hover {
+      transform: translate(-50%, 0) scale(1.03);
+    }
+    #merryText .script-line {
+      display: inline;
+      font-size: clamp(32px, 9.6vw, 48px);
+      line-height: 1.1;
+    }
+    #merryText .script-line.second {
+      padding-left: 8px;
+      margin-top: 0;
+    }
+    #merryText .sub-line {
+      margin-top: 4px;
+      padding-left: 0;
+      font-size: 11px;
+      letter-spacing: 3.5px;
+    }
+    #merryText .photo-cta {
+      margin-top: 6px;
+      padding-left: 0;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+    }
+
+    /* 圣诞火漆信封与展开信纸在手机竖屏居中展示，防溢出屏幕左右边缘 */
+    #letterOverlay {
+      justify-content: center;
+      padding-right: 0;
+      padding-left: 0;
+    }
+    #letterStage {
+      width: min(306px, 86vw);
+      height: min(198px, 56vw);
+    }
+    #letterStage.in-view {
+      transform: translate(0, 12px) scale(1) rotate(-1deg);
+    }
+    #letterStage.opened {
+      transform: translate(0, 74px) scale(0.96) rotate(0deg);
+    }
+    .letter-paper {
+      left: 2%; right: 2%;
+      height: clamp(224px, 34vh, 272px);
+      padding: 18px 14px 20px;
+      gap: 12px;
+    }
+    #letterStage.opened .letter-paper {
+      transform: translateY(-122px) scale(1.02);
+    }
+    .paper-body {
+      font-size: clamp(13.5px, 3.85vw, 16.5px);
+      line-height: 1.95;
+      letter-spacing: 0.3px;
+    }
+    .paper-body .salutation {
+      font-size: clamp(15px, 4.3vw, 18px);
+      padding-left: 6px;
+    }
+    .wax-seal {
+      width: 60px; height: 60px;
+    }
+    .wax-seal span { font-size: 20px; }
+    .seal-tip {
+      bottom: -32px;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+    }
+
+    /* 拍照弹窗紧凑适配手机竖屏 */
+    #photoBoothCard {
+      width: min(92vw, 400px);
+      padding: 14px 14px 16px;
+      border-radius: 18px;
+      gap: 10px;
+    }
+    .booth-title { font-size: 13.5px; letter-spacing: 1px; }
+    .booth-viewport {
+      aspect-ratio: 3 / 4;
+      max-height: 52vh;
+      border-radius: 12px;
+    }
+    #boothCountdown { font-size: clamp(74px, 22vw, 110px); }
+    .booth-footer {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    #boothStatus { font-size: 12px; }
+    #boothManualBtn { width: 100%; padding: 8px 14px; font-size: 13px; }
+    #polaroidPreviewCanvas {
+      max-width: min(290px, 78vw);
+      max-height: 56vh;
+    }
+  }
 </style>
 </head>
 <body>
@@ -679,13 +835,18 @@
   const polaroidFlyWrap = document.getElementById('polaroidFlyWrap');
   const polaroidPreviewCanvas = document.getElementById('polaroidPreviewCanvas');
   let W, H, DPR, baseScale;
+  const isMobilePortrait = () => W <= 768 && H > W;
+  const getSceneOriginY = () => isMobilePortrait() ? H * 0.56 : H * 0.5;
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    baseScale = Math.min(W, H) * 0.84;
+    // 电脑端保持原样 Math.min(W, H) * 0.84；手机竖屏适当放大画幅并给顶部留白
+    baseScale = isMobilePortrait()
+      ? Math.min(W * 1.06, H * 0.62)
+      : Math.min(W, H) * 0.84;
   }
   addEventListener('resize', resize); resize();
 
@@ -1102,7 +1263,7 @@
     return c;
   }
 
-  // 线上试运行版：不带个人回忆照片，树上只保留粒子与装饰
+  // 线上版：不带个人回忆照片，树上只保留粒子与装饰
   const MEMORY_PHOTO_URLS = [];
 
   // ======================= 1. 构建照片复刻版 3D 圣诞树粒子 =======================
@@ -2457,9 +2618,9 @@
     boothFlash.classList.add('flash');
     boothTimers.push(setTimeout(() => boothFlash.classList.remove('flash'), 170));
 
-    // 2. 截取水平镜像的高清照片（与取景框所见一致，居中裁切为舒适的 4:3）
+    // 2. 截取水平镜像的高清照片（电脑端 4:3，手机竖屏自动适配 3:4，与取景框所见一致）
     const vw = srcVid.videoWidth, vh = srcVid.videoHeight;
-    const targetAsp = 4 / 3;
+    const targetAsp = isMobilePortrait() ? (3 / 4) : (4 / 3);
     let sx = 0, sy = 0, sw = vw, sh = vh;
     if (vw / vh > targetAsp) {
       sw = Math.round(vh * targetAsp);
@@ -2538,7 +2699,7 @@
       boothTimers.push(setTimeout(() => {
         const slot = pickFrontTreePhotoSlot();
         const cy = Math.cos(yaw), sy2 = Math.sin(yaw), cx = Math.cos(pitch), sx2 = Math.sin(pitch);
-        const prj = project(slot.x, slot.y, slot.z, cy, sy2, cx, sx2, baseScale * zoom, W / 2, H / 2);
+        const prj = project(slot.x, slot.y, slot.z, cy, sy2, cx, sx2, baseScale * zoom, W / 2, getSceneOriginY());
         const dx = prj ? (prj.x - W * 0.5) : 0;
         const dy = prj ? (prj.y - H * 0.5) : -H * 0.04;
         polaroidFlyWrap.style.setProperty('--fly-x', `calc(-50% + ${dx.toFixed(1)}px)`);
@@ -2800,12 +2961,25 @@
       canvas.style.cursor = isHitTopStar(px, py) ? 'pointer' : 'default';
     }
   }
+  let lastTouchX = null;
   addEventListener('mousemove', e => onPointer(e.clientX, e.clientY));
-  addEventListener('touchmove', e => { const t = e.touches[0]; onPointer(t.clientX, t.clientY); }, { passive: true });
+  canvas.addEventListener('touchstart', e => {
+    if (e.touches && e.touches.length === 1) lastTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  canvas.addEventListener('touchmove', e => {
+    if (!e.touches || e.touches.length !== 1) return;
+    const x = e.touches[0].clientX;
+    if (lastTouchX !== null) {
+      tYaw += ((x - lastTouchX) / Math.max(1, W)) * Math.PI * 1.9;
+      lastMove = performance.now();
+    }
+    lastTouchX = x;
+  }, { passive: true });
   canvas.addEventListener('click', e => {
     if (isHitTopStar(e.clientX, e.clientY)) triggerStarFireworks();
   });
   canvas.addEventListener('touchend', e => {
+    lastTouchX = null;
     const t = e.changedTouches && e.changedTouches[0];
     if (t && isHitTopStar(t.clientX, t.clientY)) triggerStarFireworks();
   }, { passive: true });
@@ -3026,7 +3200,7 @@
 
     // ---- 2. 3D 圣诞树 / 散开粒子投影 ----
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
-    const scale = baseScale * zoom, ox = W / 2, oy = H / 2;
+    const scale = baseScale * zoom, ox = W / 2, oy = getSceneOriginY();
     const scCos = Math.cos(scatterAngle), scSin = Math.sin(scatterAngle);
 
     let activeCount = 0;
@@ -3294,10 +3468,10 @@
       const homeX = PX[grabbedIdx], homeY = PY[grabbedIdx];
       const homeW = Math.max(24, PS[grabbedIdx] * 0.78);
 
-      // 根据照片本身自然比例计算屏幕中央精致拍立得尺寸（不裁切主体、大小优雅适中）
+      // 根据照片本身自然比例计算屏幕中央精致拍立得尺寸（电脑端保持原样，手机竖屏自适应防超框）
       const asp = p.photoAspect || 1;
-      const maxH = Math.min(H * 0.52, W * 0.60);
-      const maxW = Math.min(W * 0.50, H * 0.60);
+      const maxH = isMobilePortrait() ? Math.min(H * 0.50, W * 0.96) : Math.min(H * 0.52, W * 0.60);
+      const maxW = isMobilePortrait() ? W * 0.78 : Math.min(W * 0.50, H * 0.60);
       // 先按高度推算，再按宽度限幅（含上/左/右等宽白边 6.8% 和精致加宽底白边 14.5%）
       let targetW = maxH / (0.864 / asp + 0.213);
       let targetH = targetW * (0.864 / asp + 0.213);
