@@ -137,6 +137,16 @@ dialog{background:#fffaf1;border-radius:14px}dialog::backdrop{background:#342415
  #faces{margin:7px 0}#faces button{min-height:35px}
  #captionBox .adjust{margin:7px 0 5px}#setTitle{margin-top:7px;min-height:44px}
 }
+
+.vintage{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vintage strong{font:600 17px Georgia,serif}
+.vintage small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+#listen{background:#eee4d6;width:40px;height:40px;border-radius:50%;color:var(--accent)}
+#listen svg{fill:currentColor;stroke:none;width:19px}
+#pickTrack{margin-left:auto;border:1px solid #ceab90;border-radius:7px;min-width:74px;min-height:40px;font-size:14px;color:var(--accent)}
+#pickTrack[aria-pressed=true]{background:#f8e2d2;border-color:var(--accent)}
+#musicError{color:var(--accent);font-size:13px;margin-top:6px}
+@media(max-width:900px){.sources{margin-bottom:12px}.vintage{padding:7px 0}}
 </style>
 </head>
 <body>
@@ -171,7 +181,14 @@ dialog{background:#fffaf1;border-radius:14px}dialog::backdrop{background:#342415
 <div class="row heading"><h2>素材</h2><button id="folder" class="soft">从文件夹导入 ↗</button></div>
 <div class="sources">
 <button id="pf" class="source"><i><svg><use href="#photo"/></svg></i><span><strong>照片与实况</strong><span id="photos">从相册多选</span></span><svg class="action"><use href="#plus"/></svg></button>
-<button id="pm" class="source"><i><svg><use href="#note"/></svg></i><span><strong>背景音乐</strong><span id="song">MP3 / M4A / WAV</span></span><svg class="action"><use href="#plus"/></svg></button>
+<button id="pm" class="source"><i><svg><use href="#note"/></svg></i><span><strong>上传自己的音乐</strong><span id="song">MP3 / M4A / WAV</span></span><svg class="action"><use href="#plus"/></svg></button>
+<div class="vintage">
+<button type="button" id="listen" aria-label="试听 Vintage"><svg viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></svg></button>
+<div><strong>Vintage</strong><small>推荐配乐 · 1:24</small></div>
+<button type="button" id="pickTrack" aria-pressed="false">使用</button>
+</div>
+<audio id="demoTrack" preload="none" src="./Vintage.m4a"></audio>
+<div id="musicError" role="status" hidden></div>
 </div>
 <input hidden type="file" id="pics" multiple accept="image/*,video/quicktime,.mov,.heic,.heif"><input hidden type="file" id="dir" webkitdirectory multiple><input hidden type="file" id="audio" accept="audio/*,.m4a,.mp3,.wav">
 <div class="row heading"><h2>转场方式</h2><span class="soft" id="direction">全缩小</span></div>
@@ -822,14 +839,53 @@ for(let id of ['pics','dir'])$(id).onchange=()=>{
  reset();pictures=files;let n=files.filter(isVideo).length;
  $('photos').textContent=(files.length-n)+' 张照片 · '+n+' 个视频 · 重新选择';loaded('pf')
 };
-$('audio').onchange=()=>{if(!$('audio').files.length)return;reset();music=$('audio').files[0];$('song').textContent=music.name;loaded('pm')};
+const track=$('demoTrack'),pick=$('pickTrack'),listen=$('listen');
+let vintageFile,usingVintage=false;
+function previewState(){
+ const active=!track.paused;
+ listen.setAttribute('aria-label',active?'暂停 Vintage':'试听 Vintage');
+ listen.querySelector('path').setAttribute('d',active?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4L20 12 7 20Z')
+}
+track.onplay=track.onpause=track.onended=previewState;
+listen.onclick=async()=>{
+ $('musicError').hidden=true;
+ if(!track.paused){track.pause();return}
+ $('movie').pause();
+ try{await track.play()}catch(e){
+ if(e.name!=='AbortError'){$('musicError').hidden=false;$('musicError').textContent='试听未能播放，请检查网络后重试。'}
+ }
+};
+$('movie').addEventListener('play',()=>track.pause());
+$('pm').addEventListener('click',()=>track.pause(),true);
+function chooseTrack(file){
+ track.pause();reset();$('musicError').hidden=true;usingVintage=!file;music=file;
+ pick.setAttribute('aria-pressed',String(usingVintage));
+ pick.textContent=usingVintage?'✓ 已选':'使用';
+ $('song').textContent=file?file.name:'MP3 / M4A / WAV';
+ $('pm').querySelector('.action use').setAttribute('href',file?'#chev':'#plus')
+}
+$('audio').onchange=()=>{if($('audio').files.length)chooseTrack($('audio').files[0])};
+pick.onclick=()=>{if(!usingVintage)chooseTrack(null)};
+async function loadVintage(){
+ if(!vintageFile){
+  try{
+   const response=await fetch(track.src);
+   if(!response.ok)throw Error();
+   const blob=await response.blob();
+   if(blob.size!==1348621)throw Error();
+   vintageFile=new File([blob],'Vintage.m4a',{type:'audio/mp4'})
+  }catch{throw Error('推荐配乐加载失败，请重新生成或上传自己的音乐。')}
+ }
+ music=vintageFile
+}
 $('cancel').onclick=()=>{cancelled=true;$('cancel').textContent='取消中'};
 $('shareClip').onclick=async()=>{
  try{await navigator.share({files:[finished]})}catch(e){if(e.name!=='AbortError')warn('系统分享不可用，请点下载 MP4。')}
 };
 $('go').onclick=async()=>{
  if(busy)return;
- if(!pictures.length||!music){warn(!pictures.length?'请先选择照片或实况视频。':'请再选一首背景音乐。');return}
+ track.pause();
+ if(!pictures.length||(!music&&!usingVintage)){warn(!pictures.length?'请先选择照片或实况视频。':'请再选一首背景音乐。');return}
  reset();busy=true;notes=[];doneLive=0;cancelled=false;
  $('hud').hidden=true;$('controls').disabled=true;$('cancel').textContent='取消';
  $('feedback').hidden=$('cancel').hidden=$('progress').hidden=false;$('feedback').classList.remove('error');
@@ -837,6 +893,7 @@ $('go').onclick=async()=>{
  let lock;
  try{
   lock=await navigator.wakeLock?.request('screen').catch(()=>null);
+  if(usingVintage){statusText('加载 Vintage 配乐',1);await loadVintage();if(cancelled)throw Error()}
   await make()
  }catch(e){
   busy=false;reset();warn(cancelled?'已取消制作，素材仍保留。':(e.message||'导出失败，请改用流畅画质重试。'))
