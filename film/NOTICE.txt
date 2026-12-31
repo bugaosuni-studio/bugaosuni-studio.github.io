@@ -1,0 +1,18 @@
+Local browser components distributed with Memory Studio 2.0
+
+Mediabunny 1.66.8, MPL-2.0. Unmodified browser bundle renamed media.js.
+https://www.npmjs.com/package/mediabunny/v/1.66.8
+https://github.com/Vanilagy/mediabunny
+License text in LICENSE-mediabunny.txt.
+
+exifr 7.1.3, MIT. Browser distribution full.umd.js renamed exifr.js.
+https://www.npmjs.com/package/exifr/v/7.1.3
+https://github.com/MikeKovarik/exifr
+License text in LICENSE-exifr.txt.
+
+libheif-js 1.23.7, LGPL-3.0. Includes the libheif WebAssembly decoder and its loader.
+https://www.npmjs.com/package/libheif-js/v/1.23.7
+https://github.com/catdad-experiments/libheif-js
+https://github.com/strukturag/libheif
+https://github.com/strukturag/libde265
+License texts in LICENSE-libheif.txt. The independent libheif.js and libheif.wasm files in the skill may be replaced with compatible builds. The optional single-page edition uses libheif-bundle.js from the same npm package. To rebuild the standalone page with different library versions, replace the inline vendor scripts in order (Mediabunny, exifr, libheif-js WASM bundle), keeping the window.heifInPage assignment. No restrictions on modification for personal use or reverse engineering for debugging those modifications. Component licenses apply separately. Upstream packages and corresponding source are available from the above links. No user media included.
