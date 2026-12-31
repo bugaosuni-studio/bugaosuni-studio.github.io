@@ -13,7 +13,7 @@
 header,main{max-width:1110px;margin:auto}header,.row,.brand{display:flex;align-items:center;justify-content:space-between}header{height:92px;border-bottom:1px solid var(--line)}.brand{font-size:1.35rem;font-weight:700;gap:10px;letter-spacing:.03em}.brand img{width:38px;border-radius:11px}.brand small{color:#17604b;background:#dfede4;font:600 .8rem system-ui;padding:2px 7px;border-radius:6px;letter-spacing:0}#help{font-size:.9rem;min-height:44px}#help svg{width:19px}
 main{display:grid;grid-template-columns:1.42fr 1fr;gap:5%;align-items:start;margin-top:clamp(34px,7vh,95px)}
 .stage{min-width:0;position:sticky;top:20px}.frame{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;background:#285958;aspect-ratio:4/3;box-shadow:0 7px 24px #15392812}
-canvas,video{width:100%;height:100%;display:block;object-fit:contain}
+.frame>canvas,.frame>video{width:100%;height:100%;display:block;object-fit:contain}
 .hud{position:absolute;inset:0;pointer-events:none;color:white;background:linear-gradient(transparent 70%,#10242a55);font-size:.86rem}.hud>*{position:absolute}#tag,#spec{font:500 .78rem/1.4 system-ui;letter-spacing:.04em}#tag{top:16px;left:16px;background:#1227285e;padding:4px 10px;border-radius:7px;backdrop-filter:blur(7px)}.corner{border:solid #fff9;border-width:2px 2px 0 0;width:19px;height:19px;top:19px;right:19px;border-radius:0 4px 0 0}
 #play{pointer-events:auto;bottom:13px;left:14px;min-height:40px;padding:0 14px;border-radius:24px;background:#16312c73;border:1px solid #ffffff59;backdrop-filter:blur(10px);font-weight:500}#play svg{fill:white;width:15px;height:15px}#spec{bottom:24px;right:19px;font-family:ui-monospace,monospace}
 fieldset{min-width:0;padding:0;margin:0;border:0}h2,h3,p{margin:0}h2{font-size:1.08rem;letter-spacing:.02em}h3{font-size:1rem;margin-top:18px}p,#status{font-size:.91rem;line-height:1.6;color:var(--mute);overflow-wrap:anywhere;margin-top:5px}.heading{height:32px;margin-bottom:10px}.soft{font-size:.875rem;color:var(--accent)}button.soft{min-height:40px}.sources{background:white;border:1px solid var(--line);border-radius:17px;padding:0 15px;margin-bottom:21px}
@@ -37,7 +37,7 @@ dialog .primary{margin-top:20px}dialog input,dialog select{border:0;background:#
 #openPrefs{margin-top:0}
 #captionBox{max-height:96dvh;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
 #restore{margin-left:auto;margin-right:16px;color:var(--accent);font-size:14px;padding:10px 0}
-#typePreview{display:block;width:100%;max-width:38dvh;margin:8px auto 14px;border-radius:14px}
+#typePreview{display:block;width:100%;height:auto;aspect-ratio:4/3;max-width:clamp(144px,calc(100dvh - 450px),320px);margin:4px auto 10px;border-radius:14px}
 #phrase,#zoomText{max-width:none;width:100%;text-align:left;accent-color:var(--accent)}
 #phrase{padding:12px 14px}#faces{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 #faces button,#autoPlace{border:1px solid var(--line);border-radius:10px;min-height:39px;font-size:14px;flex:1 0 22%;white-space:nowrap}
@@ -122,6 +122,21 @@ dialog{background:#fffaf1;border-radius:14px}dialog::backdrop{background:#342415
 #play svg{fill:currentColor}
 #save,.row .x,dialog input,dialog select,#places button{background-color:#f1ebdf}
 #save{color:var(--accent)}
+
+#captionBox{max-height:96svh;overscroll-behavior:contain;padding-top:8px}
+#typePreview{max-width:clamp(144px,calc(100svh - 450px),320px)}
+#captionBox .phraseLabel{min-height:0;border:0;font-weight:600;font-size:14px;margin:0 0 6px}
+#captionBox .phraseLabel span{color:var(--mute);font-weight:400;font-size:12px}
+#phrase{border:1px solid #d8cbb9;background:#fffdf8;padding:10px 12px}
+#faces{margin:10px 0}
+#captionBox .adjust{margin:10px 0 6px}
+#captionBox small{display:block;line-height:1.4}
+@media(max-height:680px){
+ #captionBox{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+ #typePreview{max-width:clamp(116px,calc(100svh - 440px),230px);margin:2px auto 6px}
+ #faces{margin:7px 0}#faces button{min-height:35px}
+ #captionBox .adjust{margin:7px 0 5px}#setTitle{margin-top:7px;min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -170,10 +185,11 @@ dialog{background:#fffaf1;border-radius:14px}dialog::backdrop{background:#342415
 <dialog id="captionBox" aria-labelledby="captionHeading">
 <div class="row"><h2 id="captionHeading">影片标题</h2><button id="restore">恢复默认</button><button class="x" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
 <canvas id="typePreview" width="1200" height="900" aria-label="正文标题预览"></canvas>
+<label class="phraseLabel" for="phrase">标题文字<span>留空可隐藏</span></label>
 <input type="text" id="phrase" aria-label="标题文字" placeholder="留空则不显示标题" maxlength="80" autocomplete="off">
 <div id="faces" role="group" aria-label="选择字体"></div>
 <div class="adjust"><div><div class="row"><label for="zoomText">字号</label><output id="percent"></output></div><input type="range" id="zoomText" min="50" max="200" step="5"><button id="autoPlace">默认位置 · 居中偏下</button></div><div id="places" role="group" aria-label="标题位置"></div></div>
-<small>点九宫格调整位置，长标题自动缩小，留空可隐藏。</small>
+<small>点九宫格调整位置，长标题会自动缩小。</small>
 <button id="setTitle" class="primary">完成</button></dialog>
 <dialog id="prefs"><div class="row"><h2>影片设置</h2><button class="x" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
 <label>影片年份<input type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" id="year" placeholder="自动识别"></label>
