@@ -147,6 +147,13 @@ dialog{background:#fffaf1;border-radius:14px}dialog::backdrop{background:#342415
 #pickTrack[aria-pressed=true]{background:#f8e2d2;border-color:var(--accent)}
 #musicError{color:var(--accent);font-size:13px;margin-top:6px}
 @media(max-width:900px){.sources{margin-bottom:12px}.vintage{padding:7px 0}}
+
+footer{max-width:1160px;margin:26px auto 0;border-top:1px solid var(--line);padding:10px 0;text-align:center}
+#author{min-height:44px;font-size:14px;color:#604d40;gap:9px}
+#author span{background:#ee2448;color:white;border-radius:7px;font-size:11px;letter-spacing:-.06em;line-height:23px;padding:0 5px;font-weight:700}
+#author svg{width:16px;height:16px;stroke-width:1.6}
+#author:hover{color:#af253d}
+@media(max-width:900px){footer{max-width:550px;margin-top:14px;padding:5px 0}}
 </style>
 </head>
 <body>
@@ -199,6 +206,7 @@ dialog{background:#fffaf1;border-radius:14px}dialog::backdrop{background:#342415
 <div id="privacy"><svg><use href="#lock"/></svg>仅在本机处理照片和音乐</div>
 </fieldset>
 </main>
+<footer><a id="author" href="https://xhslink.com/o/OmLgjUBdKw" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">小红书</span>作者的小红书主页<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
 <dialog id="captionBox" aria-labelledby="captionHeading">
 <div class="row"><h2 id="captionHeading">影片标题</h2><button id="restore">恢复默认</button><button class="x" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
 <canvas id="typePreview" width="1200" height="900" aria-label="正文标题预览"></canvas>
